@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debashish Sahu | Product Designer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f8fafc;
+      --text: #1e293b;
+      --text-secondary: #64748b;
+      --accent: #6366f1;
+      --accent-light: #818cf8;
+      --border: #e2e8f0;
+      --card: #ffffff;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --bg-secondary: #1e293b;
+      --text: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent: #818cf8;
+      --accent-light: #a5b4fc;
+      --border: #334155;
+      --card: #1e293b;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      transition: background 0.3s;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .theme-toggle {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: all 0.3s;
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+    .menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text); }
+    
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+    }
+    .hero-content { max-width: 700px; }
+    .hero-label {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      max-width: 560px;
+    }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn {
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+    .btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    
+    /* Section */
+    section { padding: 100px 0; }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 48px;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    
+    /* Experience */
+    .timeline { position: relative; }
+    .timeline-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 24px;
+      transition: all 0.3s;
+    }
+    .timeline-item:hover { box-shadow: var(--shadow); border-color: var(--accent); }
+    .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+    .timeline-company { font-size: 1.25rem; font-weight: 600; color: var(--accent); }
+    .timeline-date { font-size: 0.85rem; color: var(--text-secondary); background: var(--bg-secondary); padding: 4px 12px; border-radius: 20px; }
+    .timeline-role { font-weight: 500; margin-bottom: 12px; }
+    .timeline-desc { color: var(--text-secondary); font-size: 0.95rem; }
+    
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      transition: all 0.3s;
+    }
+    .skill-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+    .skill-icon { font-size: 2rem; margin-bottom: 16px; }
+    .skill-card h3 { font-size: 1.1rem; margin-bottom: 12px; }
+    .skill-card p { color: var(--text-secondary); font-size: 0.9rem; }
+    
+    /* Education */
+    .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      transition: all 0.3s;
+    }
+    .edu-card:hover { box-shadow: var(--shadow); }
+    .edu-card h3 { color: var(--accent); margin-bottom: 8px; }
+    .edu-card h4 { font-weight: 500; margin-bottom: 8px; }
+    .edu-card p { color: var(--text-secondary); font-size: 0.9rem; }
+    
+    /* Contact */
+    .contact-section { background: var(--bg-secondary); border-radius: 24px; padding: 60px 40px; text-align: center; }
+    .contact-section h2 { font-size: 2rem; margin-bottom: 16px; }
+    .contact-section p { color: var(--text-secondary); margin-bottom: 32px; }
+    .contact-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+    
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+    
+    /* Mobile */
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; background: var(--bg); flex-direction: column; padding: 24px; border-bottom: 1px solid var(--border); }
+      .nav-links.active { display: flex; }
+      .menu-btn { display: block; }
+      .hero { padding-top: 100px; }
+      section { padding: 60px 0; }
+      .contact-section { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">DS</div>
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-label">Available for opportunities</span>
+          <h1>Hi, I'm <span>Debashish Sahu</span></h1>
+          <p>An enthusiastic designer with profound enthusiasm for usability, a discerning eye for visual coherence, and a talent for simplifying intricate challenges. Experienced in designing user experiences for Enterprise, B2B, and B2C markets with expertise in IoT, Retail, BFSI, Travel, and Healthcare industries.</p>
+          <div class="hero-buttons">
+            <a href="mailto:debashishsahu@outlook.com" class="btn btn-primary">Get in Touch</a>
+            <a href="https://www.linkedin.com/in/debashishsahu" target="_blank" class="btn btn-secondary">LinkedIn Profile</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-company">ServiceNow</span>
+              <span class="timeline-date">Jul 2020 – Present</span>
+            </div>
+            <div class="timeline-role">Senior Staff Product Designer</div>
+            <p class="timeline-desc">Lead designer for SPM Product Portfolio, responsible for Alignment Planning Workspace including Financial Planning, Portfolio Creation, and Goals/OKRs module.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-company">Honeywell</span>
+              <span class="timeline-date">Jul 2019 – Jul 2020</span>
+            </div>
+            <div class="timeline-role">Lead Interaction Designer</div>
+            <p class="timeline-desc">Designed next-generation interactions for Forge Portal, a unified software suite for Honeywell products under Connected Buildings domain.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-company">Imaginea Technologies</span>
+              <span class="timeline-date">Dec 2015 – Jun 2019</span>
+            </div>
+            <div class="timeline-role">Lead Interaction Designer</div>
+            <p class="timeline-desc">Led brainstorming sessions, developed personas and user flows, created detailed UI specifications. Headed the Design Lab focusing on IoT and Tangible Media.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <span class="timeline-company">Mindtree</span>
+              <span class="timeline-date">Dec 2013 – Dec 2015</span>
+            </div>
+            <div class="timeline-role">User Experience Designer</div>
+            <p class="timeline-desc">Worked at The Digital Pumpkin CoE on IoT, gesture-based devices, and AR/VR prototypes, handling user research, competitor analysis, and product design.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" style="background: var(--bg-secondary);">
+      <div class="container">
+        <h2 class="section-title">Expertise</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-icon">🎨</div>
+            <h3>User Experience Design</h3>
+            <p>End-to-end UX design including research, wireframing, prototyping, and usability testing.</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">💻</div>
+            <h3>User Interface Design</h3>
+            <p>Creating visually coherent interfaces with attention to detail and design systems.</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">🏢</div>
+            <h3>Enterprise & B2B</h3>
+            <p>Specialized in complex enterprise software and business-to-business product design.</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">🌐</div>
+            <h3>IoT & Emerging Tech</h3>
+            <p>Experience with Internet of Things, tangible media, and cutting-edge technologies.</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">🏦</div>
+            <h3>Industry Expertise</h3>
+            <p>Deep knowledge in BFSI, Retail, Travel, and Healthcare sectors.</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">👥</div>
+            <h3>Design Leadership</h3>
+            <p>Leading cross-functional teams, mentoring designers, and driving design strategy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
+        <div class="edu-grid">
+          <div class="edu-card">
+            <h3>Indian School of Business</h3>
+            <h4>PGP Pro - Business Strategy & Marketing</h4>
+            <p>2021 – 2023</p>
+          </div>
+          <div class="edu-card">
+            <h3>National Institute of Design</h3>
+            <h4>Post-Graduate Diploma - New Media Design</h4>
+            <p>2011 – 2013</p>
+          </div>
+          <div class="edu-card">
+            <h3>Maharshi Dayanand University</h3>
+            <h4>B.E. - Computer Science</h4>
+            <p>2003 – 2007</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-section">
+          <h2>Let's Connect</h2>
+          <p>I'm always open to discussing new projects, creative ideas, or opportunities.</p>
+          <div class="contact-links">
+            <a href="mailto:debashishsahu@outlook.com" class="contact-link">✉️ debashishsahu@outlook.com</a>
+            <a href="tel:+917406891234" class="contact-link">📱 +91 740 689 1234</a>
+            <a href="https://www.linkedin.com/in/debashishsahu" target="_blank" class="contact-link">💼 LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2024 Debashish Sahu. Designed with passion.</p>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      const body = document.body;
+      const btn = document.getElementById('themeBtn');
+      if (body.getAttribute('data-theme') === 'dark') {
+        body.removeAttribute('data-theme');
+        btn.textContent = '🌙';
+      } else {
+        body.setAttribute('data-theme', 'dark');
+        btn.textContent = '☀️';
+      }
+    }
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('active');
+    }
+    // Check system preference
+    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.body.setAttribute('data-theme', 'dark');
+      document.getElementById('themeBtn').textContent = '☀️';
+    }
+  </script>
+</body>
+</html>
